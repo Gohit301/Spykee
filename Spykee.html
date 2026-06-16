@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spykee — Fine Blazers Etc</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ivory: #F5F2EC;
+    --charcoal: #1A1A18;
+    --stone: #8A8880;
+    --warm-black: #111110;
+    --accent: #C8A96E;
+  }
+
+  body {
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    z-index: 100;
+    mix-blend-mode: normal;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm-black);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--stone);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--warm-black);
+    margin-bottom: 2rem;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-body {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--stone);
+    max-width: 320px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--ivory);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: background 0.2s;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover { background: var(--warm-black); }
+
+  .btn-ghost {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--charcoal);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .btn-ghost::after {
+    content: '→';
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+
+  .hero-bg-letter {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 80vw;
+    font-weight: 900;
+    line-height: 0.8;
+    color: rgba(255,255,255,0.04);
+    top: -10%;
+    right: -20%;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-visual-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 3rem;
+  }
+
+  .collection-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .collection-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--ivory);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .fabric-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 0.5px solid rgba(245,242,236,0.2);
+    color: rgba(245,242,236,0.55);
+    padding: 0.4rem 0.9rem;
+    font-weight: 400;
+  }
+
+  .tailoring-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 0.5px solid rgba(26,26,24,0.12);
+  }
+
+  .tailoring-cell {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid rgba(26,26,24,0.12);
+  }
+
+  .tailoring-cell:last-child { border-right: none; }
+
+  .tailoring-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .tailoring-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.6rem;
+  }
+
+  .tailoring-desc {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--stone);
+    font-weight: 300;
+  }
+
+  .divider-line {
+    width: 2rem;
+    height: 0.5px;
+    background: var(--accent);
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Spykee</div>
+  <ul class="nav-links">
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Bespoke</a></li>
+    <li><a href="#">Heritage</a></li>
+    <li><a href="#">Stores</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Autumn — Winter 2026</p>
+    <h1 class="hero-headline">
+      Cut for<br>
+      the<br>
+      <em>considered</em><br>
+      man.
+    </h1>
+    <p class="hero-body">
+      Every blazer begins on the body, not the block. We source
+      wool from three mills, pattern by hand, and deliver
+      a silhouette that moves the way you do.
+    </p>
+    <div class="cta-row">
+      <a class="btn-primary" href="#">Shop Collection</a>
+      <a class="btn-ghost" href="#">Book a Fitting</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-letter">B</div>
+    <div class="hero-visual-content">
+      <p class="collection-tag">Signature Line</p>
+      <p class="collection-name">The Mayfair<br>Single-Breasted</p>
+      <div class="fabric-chips">
+        <span class="chip">Merino Wool</span>
+        <span class="chip">Made in Italy</span>
+        <span class="chip">From £895</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tailoring-grid">
+  <div class="tailoring-cell">
+    <p class="tailoring-num">47</p>
+    <p class="tailoring-label">Measurements taken</p>
+    <div class="divider-line"></div>
+    <p class="tailoring-desc">A pattern built entirely around your proportions, not a generic size.</p>
+  </div>
+  <div class="tailoring-cell">
+    <p class="tailoring-num">3</p>
+    <p class="tailoring-label">Mills. One standard.</p>
+    <div class="divider-line"></div>
+    <p class="tailoring-desc">Huddersfield, Biella, and Kyoto — only wools that hold their hand over decades.</p>
+  </div>
+  <div class="tailoring-cell">
+    <p class="tailoring-num">12wk</p>
+    <p class="tailoring-label">Delivery window</p>
+    <div class="divider-line"></div>
+    <p class="tailoring-desc">Patience is part of the process. We don't rush what we're proud to put our name on.</p>
+  </div>
+  <div class="tailoring-cell">
+    <p class="tailoring-num">∞</p>
+    <p class="tailoring-label">Alterations for life</p>
+    <div class="divider-line"></div>
+    <p class="tailoring-desc">Bodies change. Bring it back any time — we'll rework the fit, no questions asked.</p>
+  </div>
+</div>
+
+</body>
+</html>
